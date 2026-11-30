@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myanmar Digital Exchange · USDT Sell Desk</title>
+  <style>
+    :root {
+      --bg-dark: #06080c;
+      --bg-card: #0f131c;
+      --bg-elevated: #161c29;
+      --gold: #d4af37;
+      --gold-bright: #f7d972;
+      --gold-deep: #8c6414;
+      --gold-dim: rgba(212, 175, 55, 0.15);
+      --border: rgba(212, 175, 55, 0.3);
+      --border-strong: rgba(247, 217, 114, 0.58);
+      --text: #f8fafc;
+      --muted: #9aa7b8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% -5%, rgba(247, 217, 114, 0.16), transparent 46%),
+        radial-gradient(circle at 100% 20%, rgba(212, 175, 55, 0.08), transparent 35%),
+        var(--bg-dark);
+      color: var(--text);
+      padding: 16px 14px 52px;
+      line-height: 1.58;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* MYANMAR KANOK HEADER */
+    .brand-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(145deg, rgba(25, 31, 45, 0.98), rgba(11, 14, 21, 0.99));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 240, 166, 0.25);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .brand-header::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      pointer-events: none;
+    }
+
+    .kanok-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .kanok-tl { top: 4px; left: 4px; }
+    .kanok-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+    .kanok-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+    .kanok-br { bottom: 4px; right: 4px; transform: scale(-1); }
+
+    .logo-svg-wrap {
+      position: relative;
+      z-index: 1;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, #fff0a6, #d4af37, #7c5810);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.34);
+    }
+
+    .logo-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .brand-info {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      background: linear-gradient(90deg, #fff2b2 0%, #e5be46 50%, #f8df85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(140, 100, 20, 0.14));
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* SESSION / AUTH BAR */
+    .auth-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(145deg, rgba(22, 28, 41, 0.96), rgba(11, 14, 21, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .auth-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .small-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-btn.gold {
+      background: linear-gradient(135deg, #fff0a6, #d4af37);
+      color: #090b10;
+      border-color: #fff0a6;
+    }
+
+    .small-btn.danger {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: var(--danger-bg);
+      color: #fca5a5;
+    }
+
+    /* AUTH MODAL CARD */
+    .auth-box {
+      background: linear-gradient(165deg, rgba(22, 28, 42, 0.98), rgba(11, 14, 21, 0.99));
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -7px;
+      margin-bottom: 12px;
+    }
+
+    .red-alert {
+      display: none;
+      background: var(--danger-bg);
+      border: 1.5px solid rgba(239, 68, 68, 0.72);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 13px;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.18);
+    }
+
+    .red-alert.show {
+      display: block;
+    }
+
+    /* NAVIGATION TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tab-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #131824, #0d1018);
+      color: #c2cddb;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 166, 0.08);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #fff0a6 0%, #d4af37 52%, #b88c22 100%);
+      color: #090b10;
+      border-color: #fff0a6;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
+    }
+
+    .panel {
+      position: relative;
+      display: none;
+      background: linear-gradient(165deg, rgba(19, 24, 36, 0.98), rgba(11, 14, 21, 0.99));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 240, 166, 0.12);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 18px 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .sec-title::before {
+      content: "❖";
+      color: var(--gold-bright);
+      font-size: 12px;
+    }
+
+    .sec-title::after {
+      content: "〰";
+      margin-left: auto;
+      color: rgba(212, 175, 55, 0.55);
+      font-size: 13px;
+      letter-spacing: -1px;
+    }
+
+    .sec-title:first-child {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #d2dce8;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    input.input-error {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg);
+      color: #fecaca;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .fx-edit-card {
+      position: relative;
+      background: linear-gradient(145deg, #171d2b, #10141e);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .fx-edit-head {
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .amt-presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .amt-presets {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .amt-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .amt-btn.active {
+      background: var(--gold-dim);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.16);
+    }
+
+    .limit-msg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+
+    .limit-msg.error {
+      color: #fca5a5;
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+
+    .wallet-card {
+      background: linear-gradient(145deg, rgba(24, 30, 44, 0.95), rgba(13, 17, 25, 0.98));
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .addr-code {
+      display: block;
+      margin-top: 7px;
+      padding: 10px 11px;
+      background: #080b10;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 9px;
+      color: var(--gold-bright);
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 12.5px;
+    }
+
+    .qr-preview {
+      max-width: 165px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      display: block;
+    }
+
+    .summary-box {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(14, 18, 27, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 15px;
+      margin: 14px 0;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 166, 0.16);
+    }
+
+    .summary-box.error-box {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.14), rgba(16, 20, 29, 0.92));
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      margin-bottom: 7px;
+    }
+
+    .summary-line:last-child {
+      margin-bottom: 0;
+      padding-top: 9px;
+      border-top: 1px solid rgba(247, 217, 114, 0.22);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .gold-btn {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #fff0a6;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fff0a6 0%, #d4af37 52%, #a97e1b 100%);
+      color: #090b10;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .rate-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .rate-box {
+      background: linear-gradient(145deg, #181f2e, #10141e);
+      border: 1px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 17px;
+    }
+
+    .rate-big {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 6px 0;
+    }
+
+    .fx-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fx-stamp {
+      font-size: 12px;
+      color: var(--gold-bright);
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .fx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .fx-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(24, 30, 44, 0.98), rgba(12, 15, 23, 0.99));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      align-items: center;
+      gap: 10px;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 240, 166, 0.14);
+      overflow: hidden;
+    }
+
+    .fx-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 6px 6px 0;
+      background: linear-gradient(180deg, #fff0a6, #d4af37, #8c6414);
+    }
+
+    .fx-card-kanok {
+      position: absolute;
+      right: 8px;
+      top: 6px;
+      width: 22px;
+      height: 22px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .fx-code {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
+      padding-left: 6px;
+    }
+
+    .fx-unit {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+      font-weight: 600;
+      padding-left: 6px;
+    }
+
+    .fx-fullname {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      padding-left: 6px;
+    }
+
+    .fx-col {
+      text-align: center;
+      background: rgba(8, 11, 17, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 11px;
+      padding: 9px 6px;
+    }
+
+    .fx-col-label {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .fx-val {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .fx-delta-up {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 3px;
+    }
+
+    .fx-delta-down {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--danger);
+      margin-top: 3px;
+    }
+
+    .market-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .market-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .coin-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #171d2b, #10141e);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      font-size: 13px;
+    }
+
+    .coin-name {
+      font-weight: 700;
+    }
+
+    .coin-sym {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-left: 4px;
+    }
+
+    .coin-price {
+      text-align: right;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .chg-up {
+      color: var(--success);
+      font-size: 11.5px;
+    }
+
+    .chg-down {
+      color: var(--danger);
+      font-size: 11.5px;
+    }
+
+    .notice-card {
+      background: linear-gradient(145deg, rgba(23, 29, 43, 0.96), rgba(13, 16, 24, 0.99));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold-bright);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      white-space: pre-line;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-item {
+      background: linear-gradient(145deg, #171d2b, #10141e);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      font-size: 13px;
+    }
+
+    .contact-label {
+      font-size: 11.5px;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .order-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+    }
+
+    .badge.paid {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .receipt-thumb {
+      margin-top: 8px;
+      max-width: 180px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .user-card {
+      background: linear-gradient(145deg, #171d2b, #10141e);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- MYANMAR KANOK BRAND HEADER -->
+    <div class="brand-header">
+      <svg class="kanok-corner kanok-tl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 34 C4 14, 14 4, 34 4 C22 6, 15 12, 13 22 C17 16, 23 14, 29 16 C21 17, 16 22, 14 30 C11 24, 8 27, 4 34 Z" fill="#f7d972" />
+        <circle cx="8" cy="8" r="2.2" fill="#fff0a6" />
+      </svg>
+      <svg class="kanok-corner kanok-tr" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 34 C4 14, 14 4, 34 4 C22 6, 15 12, 13 22 C17 16, 23 14, 29 16 C21 17, 16 22, 14 30 C11 24, 8 27, 4 34 Z" fill="#f7d972" />
+        <circle cx="8" cy="8" r="2.2" fill="#fff0a6" />
+      </svg>
+      <svg class="kanok-corner kanok-bl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 34 C4 14, 14 4, 34 4 C22 6, 15 12, 13 22 C17 16, 23 14, 29 16 C21 17, 16 22, 14 30 C11 24, 8 27, 4 34 Z" fill="#f7d972" />
+        <circle cx="8" cy="8" r="2.2" fill="#fff0a6" />
+      </svg>
+      <svg class="kanok-corner kanok-br" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 34 C4 14, 14 4, 34 4 C22 6, 15 12, 13 22 C17 16, 23 14, 29 16 C21 17, 16 22, 14 30 C11 24, 8 27, 4 34 Z" fill="#f7d972" />
+        <circle cx="8" cy="8" r="2.2" fill="#fff0a6" />
+      </svg>
+
+      <div class="logo-svg-wrap" aria-label="Myanmar Digital Exchange Logo">
+        <svg id="logoSvg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b8" />
+              <stop offset="48%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#7c560e" />
+            </linearGradient>
+            <radialGradient id="darkCore" cx="50%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#222a3d" />
+              <stop offset="100%" stop-color="#06080c" />
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#darkCore)" stroke="url(#goldGrad)" stroke-width="4" />
+          <circle cx="60" cy="60" r="49" fill="none" stroke="rgba(247,217,114,0.48)" stroke-width="1.3" stroke-dasharray="3 2" />
+          <circle cx="40" cy="57" r="18" fill="#14532d" stroke="url(#goldGrad)" stroke-width="2.5" />
+          <path d="M32 51 H48 M40 51 V66 M34 57.5 C34 55.5 46 55.5 46 57.5" stroke="#f7d972" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <circle cx="80" cy="57" r="18" fill="#1f2937" stroke="url(#goldGrad)" stroke-width="2.5" />
+          <polygon points="80,44 83.4,52.6 92.6,53.2 85.5,59 87.8,68 80,63 72.2,68 74.5,59 67.4,53.2 76.6,52.6" fill="url(#goldGrad)" />
+          <path d="M44 33 Q60 24 75 33" stroke="url(#goldGrad)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          <polygon points="73,29 80,35 72,37" fill="#f7d972" />
+          <path d="M76 85 Q60 94 45 85" stroke="url(#goldGrad)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          <polygon points="47,89 40,83 48,81" fill="#f7d972" />
+          <rect x="26" y="88" width="68" height="16" rx="8" fill="#0b0e15" stroke="url(#goldGrad)" stroke-width="1.6" />
+          <text x="60" y="99" text-anchor="middle" fill="#f7d972" font-size="8.5" font-weight="800" font-family="sans-serif">USDT · MMK</text>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1 class="brand-title">MYANMAR DIGITAL EXCHANGE</h1>
+        <p class="brand-sub">USDT ရောင်းချရန် · ဝယ်ယူမှုသီးသန့် ဝန်ဆောင်မှု (MMK / THB)</p>
+        <span class="pill-tag">MIN: $1,000 · MAX: $100,000</span>
+      </div>
+    </div>
+
+    <!-- SESSION BAR -->
+    <div class="auth-bar" id="sessionBar"></div>
+
+    <!-- LOGIN / REGISTER CARD -->
+    <div class="auth-box" id="authBox">
+      <div class="sec-title">Gmail / Password အကောင့် ဝင်ရန် သို့မဟုတ် ဖွင့်ရန်</div>
+      <div class="auth-mode-tabs">
+        <button type="button" class="tab-btn active" id="modeLoginBtn" onclick="switchAuthMode('login')">Login ဝင်မည်</button>
+        <button type="button" class="tab-btn" id="modeRegBtn" onclick="switchAuthMode('register')">အကောင့်အသစ် ဖွင့်မည်</button>
+      </div>
+
+      <div id="regNameWrap" style="display:none;">
+        <label for="authName">အမည်အပြည့်အစုံ</label>
+        <input type="text" id="authName" placeholder="အသုံးပြုသူ အမည်ထည့်ပါ" oninput="clearAuthError('authName')" />
+      </div>
+
+      <label for="authEmail">Gmail / Email</label>
+      <input type="email" id="authEmail" placeholder="example@gmail.com" oninput="clearAuthError('authEmail')" />
+
+      <label for="authPass">Password</label>
+      <input type="password" id="authPass" placeholder="အနည်းဆုံး ဂဏန်း/စာလုံး ၈ လုံး ရှိရမည်" oninput="clearAuthError('authPass')" />
+      <div class="field-hint">Password တွင် အနည်းဆုံး ဂဏန်း/စာလုံး ၈ လုံး ရှိရပါမည်။</div>
+
+      <div id="authRedAlert" class="red-alert" role="alert"></div>
+
+      <button type="button" class="gold-btn" id="authSubmitBtn" onclick="submitAuth()">Login ဝင်မည်</button>
+      <p class="muted-note" style="margin:10px 0 0;">
+        စမ်းသပ် Admin Account — <code>admin@myanmardex.com</code> / <code>Admin@123</code> (သို့မဟုတ် အသုံးပြုသူအသစ် Account ဖွင့်၍ စမ်းသပ်နိုင်ပါသည်)။
+      </p>
+    </div>
+
+    <!-- APP CONTENT (AFTER LOGIN) -->
+    <div id="appContent" style="display:none;">
+      <!-- NAVIGATION TABS -->
+      <div class="tabs" id="mainTabs">
+        <button class="tab-btn active" data-tab="sellTab" onclick="openTab('sellTab', this)">USDT ရောင်းချရန်</button>
+        <button class="tab-btn" data-tab="fxTab" onclick="openTab('fxTab', this)">နိုင်ငံတကာ ငွေကြေးဈေးနှုန်းများ</button>
+        <button class="tab-btn" data-tab="adminRateTab" onclick="openTab('adminRateTab', this)">Admin ဝယ်ဈေး</button>
+        <button class="tab-btn" data-tab="liveTab" onclick="openTab('liveTab', this)">Live Market</button>
+        <button class="tab-btn" data-tab="adminTab" data-role="admin" onclick="openTab('adminTab', this)">Admin စီမံခန့်ခွဲမှု</button>
+        <button class="tab-btn" data-tab="rulesTab" onclick="openTab('rulesTab', this)">စည်းကမ်းနှင့် ဆက်သွယ်ရန်</button>
+      </div>
+
+      <!-- 1. USDT SELL TO DESK TAB -->
+      <div id="sellTab" class="panel active">
+        <div class="sec-title">01 · USDT Network ရွေးချယ်ရန်</div>
+        <label for="networkSelect">Network</label>
+        <select id="networkSelect" onchange="renderDepositInfo()">
+          <option value="TRC20">USDT TRC20</option>
+          <option value="BNB">USDT BNB (BEP20)</option>
+        </select>
+
+        <div class="sec-title">02 · ရောင်းချမည့် USDT ပမာဏ (အနည်းဆုံး $1,000 · အများဆုံး $100,000)</div>
+        <div class="amt-presets">
+          <button type="button" class="amt-btn active" onclick="pickAmount(1000, this)">$1,000</button>
+          <button type="button" class="amt-btn" onclick="pickAmount(10000, this)">$10,000</button>
+          <button type="button" class="amt-btn" onclick="pickAmount(50000, this)">$50,000</button>
+          <button type="button" class="amt-btn" onclick="pickAmount(100000, this)">$100,000</button>
+        </div>
+        <label for="usdtAmount">ပမာဏ ထည့်သွင်းရန် (USDT)</label>
+        <input type="number" id="usdtAmount" value="1000" min="1000" max="100000" step="any" oninput="recalcPayout()" />
+        <div id="limitStatusMsg" class="limit-msg">အနည်းဆုံး $1,000 မှ အများဆုံး $100,000 အထိ လက်ခံပါသည်။</div>
+
+        <div class="sec-title">03 · USDT လွှဲပို့ရန် လိပ်စာ & QR (Admin Deposit)</div>
+        <div class="wallet-card" id="depositBox"></div>
+
+        <div class="sec-title">04 · ပြေစာ (Screenshot) & Transaction ID ထည့်ရန်</div>
+        <label for="receiptInput">ငွေလွှဲပြေစာ Screenshot</label>
+        <input type="file" id="receiptInput" accept="image/*" />
+
+        <label for="txHashInput">Transaction ID / Hash (Optional)</label>
+        <input type="text" id="txHashInput" placeholder="Transaction Hash ထည့်သွင်းနိုင်ပါသည်" />
+
+        <div class="sec-title">05 · ငွေလက်ခံမည့် ဘဏ်အကောင့် (MMK / THB)</div>
+        <div class="row-2">
+          <div>
+            <label for="fiatCurrency">ငွေကြေး</label>
+            <select id="fiatCurrency" onchange="populateBanks(); recalcPayout();">
+              <option value="MMK">MMK (မြန်မာကျပ်)</option>
+              <option value="THB">THB (ထိုင်းဘတ်)</option>
+            </select>
+          </div>
+          <div>
+            <label for="bankSelect">နာမည်ကြီး ဘဏ်ရွေးချယ်ရန်</label>
+            <select id="bankSelect"></select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="accHolder">Account ကိုင်ဆောင်သူ အမည်</label>
+            <input type="text" id="accHolder" placeholder="အမည်အပြည့်အစုံ" />
+          </div>
+          <div>
+            <label for="accNumber">Account နံပါတ် / Phone</label>
+            <input type="text" id="accNumber" placeholder="Bank Account နံပါတ်" />
+          </div>
+        </div>
+
+        <div class="summary-box" id="payoutSummary"></div>
+
+        <div class="sec-title">06 · Order တင်သွင်းခြင်း</div>
+        <button type="button" id="submitSellBtn" class="gold-btn" onclick="createSellOrder()">USDT ရောင်းချရန် Order တင်မည်</button>
+
+        <div id="orderReceiptBanner" style="margin-top: 14px;"></div>
+
+        <div class="sec-title" style="margin-top: 24px;">ကျွန်ုပ်၏ Order မှတ်တမ်းများ (ငွေလွှဲပြီးကြောင်း Status ကြည့်ရန်)</div>
+        <div id="myOrdersContainer"></div>
+      </div>
+
+      <!-- 2. INTERNATIONAL CURRENCY PRICES TAB -->
+      <div id="fxTab" class="panel">
+        <div class="fx-header-bar">
+          <div class="sec-title" style="margin:0;">နိုင်ငံတကာ ငွေကြေးဈေးနှုန်းများ</div>
+          <span class="fx-stamp" id="fxTimestamp">MMK Market Rate</span>
+        </div>
+        <p class="muted-note" style="margin-top:0; margin-bottom:12px;">
+          နိုင်ငံတကာ ငွေကြေးများ၏ ဝယ်ဈေး / ရောင်းဈေး (MMK) နှင့် ဈေးနှုန်းအတက်အကျများကို ကြည့်ရှုနိုင်ပါသည်။
+        </p>
+        <div class="fx-list" id="fxCardsList"></div>
+      </div>
+
+      <!-- 3. DEDICATED ADMIN BUY RATE TAB -->
+      <div id="adminRateTab" class="panel">
+        <div class="sec-title">Admin ဝယ်ဈေး သီးသန့်ကြည့်ရှုရန်</div>
+        <p class="muted-note">
+          ဤကဏ္ဍသည် Admin ဘက်မှ ဝယ်ယူသည့် ဈေးနှုန်းများကိုသာ သီးသန့်ပြသပေးပါသည်။
+        </p>
+        <div class="rate-grid" id="dedicatedRateCards"></div>
+      </div>
+
+      <!-- 4. LIVE MARKET TAB -->
+      <div id="liveTab" class="panel">
+        <div class="sec-title">Live Market</div>
+        <p class="muted-note" id="liveStatusText">ဈေးနှုန်းများ ရယူနေပါသည်...</p>
+        <div class="market-list" id="top20List"></div>
+      </div>
+
+      <!-- 5. ADMIN DASHBOARD TAB -->
+      <div id="adminTab" class="panel">
+        <div class="sec-title">Admin ဝယ်ဈေး & လက်ခံ Wallet သတ်မှတ်ချက်</div>
+        <div class="row-2">
+          <div>
+            <label for="setRateMmk">Admin ဝယ်ဈေး (1 USDT = ? MMK)</label>
+            <input type="number" id="setRateMmk" step="any" />
+          </div>
+          <div>
+            <label for="setRateThb">Admin ဝယ်ဈေး (1 USDT = ? THB)</label>
+            <input type="number" id="setRateThb" step="any" />
+          </div>
+        </div>
+
+        <label for="setTrcAddr">USDT TRC20 လက်ခံ Address</label>
+        <input type="text" id="setTrcAddr" />
+
+        <label for="setTrcQrUrl">USDT TRC20 QR Code ပုံ Link (Optional URL)</label>
+        <input type="text" id="setTrcQrUrl" placeholder="https://... (TRC20 QR Link)" />
+
+        <label for="setBnbAddr">USDT BNB (BEP20) လက်ခံ Address</label>
+        <input type="text" id="setBnbAddr" />
+
+        <label for="setBnbQrUrl">USDT BNB (BEP20) QR Code ပုံ Link (Optional URL)</label>
+        <input type="text" id="setBnbQrUrl" placeholder="https://... (BNB QR Link)" />
+
+        <div class="sec-title" style="margin-top: 18px;">နိုင်ငံတကာ ငွေကြေး ဈေးနှုန်းနှင့် အတက်အကျ ပြင်ရန်</div>
+        <div id="fxAdminEditorList"></div>
+
+        <div class="sec-title" style="margin-top: 18px;">သတိပေးချက် / စည်းကမ်းချက် & ဆက်သွယ်ရန် ပြင်ရန်</div>
+        <label for="setRulesText">သတိပေးချက်နှင့် စည်းကမ်းချက်များ</label>
+        <textarea id="setRulesText"></textarea>
+
+        <label for="setTelegram">Telegram Contact / Username</label>
+        <input type="text" id="setTelegram" />
+
+        <div class="row-2">
+          <div>
+            <label for="setFacebook">Facebook Page / Link</label>
+            <input type="text" id="setFacebook" />
+          </div>
+          <div>
+            <label for="setEmail">Email / Support Hours</label>
+            <input type="text" id="setEmail" />
+          </div>
+        </div>
+
+        <div class="sec-title" style="margin-top: 18px;">Admin Telegram Notification ချိတ်ရန်</div>
+        <div class="row-2">
+          <div>
+            <label for="setTgBotToken">Telegram Bot Token</label>
+            <input type="text" id="setTgBotToken" placeholder="123456789:ABCdef..." />
+          </div>
+          <div>
+            <label for="setTgChatId">Admin Telegram Chat ID</label>
+            <input type="text" id="setTgChatId" placeholder="ဥပမာ - 123456789 သို့မဟုတ် -100..." />
+          </div>
+        </div>
+        <button type="button" class="small-btn gold" style="margin-bottom:14px;" onclick="testTelegramAlert()">Telegram စမ်းသပ်စာ ပို့ကြည့်မည်</button>
+
+        <button type="button" class="gold-btn" onclick="saveAdminConfig()">Settings သိမ်းဆည်းမည်</button>
+
+        <div class="sec-title" style="margin-top: 24px;">အသုံးပြုသူ စာရင်း (Gmail + အမည် · ဝင်တာကြာ/မကြာ · ဖျက်ရန်)</div>
+        <div class="filter-row">
+          <button type="button" class="small-btn gold" id="filterAllBtn" onclick="setUserFilter('all')">အားလုံး</button>
+          <button type="button" class="small-btn" id="filterActiveBtn" onclick="setUserFilter('active')">မကြာခဏဝင်သူ (၇ ရက်အတွင်း)</button>
+          <button type="button" class="small-btn" id="filterInactiveBtn" onclick="setUserFilter('inactive')">ဝင်တာကြာသူ (၇ ရက်ကျော်)</button>
+        </div>
+        <div id="usersContainer"></div>
+
+        <div class="sec-title" style="margin-top: 24px;">Customer USDT ရောင်းချမှု Order များ</div>
+        <div id="ordersContainer"></div>
+      </div>
+
+      <!-- 6. RULES & CONTACT TAB -->
+      <div id="rulesTab" class="panel">
+        <div class="sec-title">သတိပေးချက်နှင့် စည်းကမ်းချက်များ</div>
+        <div class="notice-card" id="rulesTextDisplay"></div>
+
+        <div class="sec-title">ဆက်သွယ်ရမည့် နေရာများ</div>
+        <div class="contact-grid" id="contactCardsDisplay"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MIN_USDT = 1000;
+    const MAX_USDT = 100000;
+    const MIN_PASS_LEN = 8;
+    const STATUS_OPTIONS = ["Pending", "စစ်ဆေးနေ", "အတည်ပြုပြီး", "ငွေလွှဲပြီး / ပြီးစီး", "ပယ်ဖျက်"];
+    const ADMIN_EMAIL = "admin@myanmardex.com";
+    const ADMIN_PASS = "Admin@123";
+
+    const BANKS_BY_CURRENCY = {
+      MMK: [
+        "KBZ Bank (ကမ္ဘောဇဘဏ်)",
+        "CB Bank (စီဘီဘဏ်)",
+        "AYA Bank (ဧရာဝတီဘဏ်)",
+        "UAB Bank (ယူအေဘီဘဏ်)",
+        "Yoma Bank (ရိုးမဘဏ်)",
+        "MAB Bank (မြန်မာနိုင်ငံသားများဘဏ်)"
+      ],
+      THB: [
+        "Kasikornbank (KBank)",
+        "Siam Commercial Bank (SCB)",
+        "Bangkok Bank (BBL)",
+        "Krungthai Bank (KTB)",
+        "Bank of Ayudhya (Krungsri)",
+        "TTB (TMBThanachart Bank)"
+      ]
+    };
+
+    const TOP_20_COINS = [
+      { id: "bitcoin", symbol: "BTC", name: "Bitcoin", fallbackUsd: 92000, fallbackChg: 1.4 },
+      { id: "tether", symbol: "USDT", name: "Tether", fallbackUsd: 1.0, fallbackChg: 0.01 },
+      { id: "ethereum", symbol: "ETH", name: "Ethereum", fallbackUsd: 3150, fallbackChg: 2.1 },
+      { id: "solana", symbol: "SOL", name: "Solana", fallbackUsd: 185, fallbackChg: 3.4 },
+      { id: "binancecoin", symbol: "BNB", name: "BNB", fallbackUsd: 640, fallbackChg: 0.9 },
+      { id: "ripple", symbol: "XRP", name: "XRP", fallbackUsd: 1.45, fallbackChg: -0.6 },
+      { id: "usd-coin", symbol: "USDC", name: "USD Coin", fallbackUsd: 1.0, fallbackChg: 0.0 },
+      { id: "cardano", symbol: "ADA", name: "Cardano", fallbackUsd: 0.78, fallbackChg: 1.2 },
+      { id: "dogecoin", symbol: "DOGE", name: "Dogecoin", fallbackUsd: 0.22, fallbackChg: -1.1 },
+      { id: "tron", symbol: "TRX", name: "TRON", fallbackUsd: 0.24, fallbackChg: 0.7 },
+      { id: "avalanche-2", symbol: "AVAX", name: "Avalanche", fallbackUsd: 38, fallbackChg: 1.8 },
+      { id: "chainlink", symbol: "LINK", name: "Chainlink", fallbackUsd: 19.5, fallbackChg: 2.5 },
+      { id: "polkadot", symbol: "DOT", name: "Polkadot", fallbackUsd: 7.4, fallbackChg: -0.4 },
+      { id: "sui", symbol: "SUI", name: "Sui", fallbackUsd: 3.6, fallbackChg: 4.1 },
+      { id: "litecoin", symbol: "LTC", name: "Litecoin", fallbackUsd: 98, fallbackChg: 0.5 },
+      { id: "bitcoin-cash", symbol: "BCH", name: "Bitcoin Cash", fallbackUsd: 460, fallbackChg: 1.1 },
+      { id: "near", symbol: "NEAR", name: "NEAR Protocol", fallbackUsd: 6.1, fallbackChg: 1.9 },
+      { id: "uniswap", symbol: "UNI", name: "Uniswap", fallbackUsd: 11.2, fallbackChg: -0.8 },
+      { id: "aptos", symbol: "APT", name: "Aptos", fallbackUsd: 10.4, fallbackChg: 2.2 },
+      { id: "stellar", symbol: "XLM", name: "Stellar", fallbackUsd: 0.34, fallbackChg: 0.3 }
+    ];
+
+    const DEFAULT_FX_ITEMS = [
+      { code: "USD", unit: "1 $", name: "United States Dollar", buy: 5180, sell: 5345, buyChg: "+150↑", sellChg: "+215↑", up: true },
+      { code: "EUR", unit: "1 €", name: "Euro", buy: 5650, sell: 5830, buyChg: "+200↑", sellChg: "+215↑", up: true },
+      { code: "GBP", unit: "1 £", name: "Great Britain Pound", buy: 6775, sell: 6990, buyChg: "+245↑", sellChg: "+265↑", up: true },
+      { code: "SGD", unit: "1 S$", name: "Singapore Dollar", buy: 4000, sell: 4100, buyChg: "+140↑", sellChg: "+140↑", up: true },
+      { code: "THB", unit: "1 ฿", name: "Thai Baht", buy: 152.67, sell: 157.48, buyChg: "+5.61↑", sellChg: "+5.96↑", up: true },
+      { code: "CNY", unit: "1 CN¥", name: "Chinese Yuan", buy: 779, sell: 803, buyChg: "+30↑", sellChg: "+31↑", up: true },
+      { code: "KRW", unit: "1 ₩", name: "South Korean Won", buy: 3.87, sell: 4, buyChg: "+0.13↑", sellChg: "+0.15↑", up: true }
+    ];
+
+    const DEFAULT_RULES_TEXT = [
+      "• ဤဝန်ဆောင်မှုသည် Customer ဘက်မှ USDT ရောင်းချမှုကိုသာ လက်ခံဝယ်ယူပေးသည့် Desk ဖြစ်ပါသည်။",
+      "• ရောင်းချနိုင်သော ပမာဏမှာ အနည်းဆုံး $1,000 မှ အများဆုံး $100,000 အတွင်း ဖြစ်ရပါမည်။",
+      "• USDT လွှဲပို့သည့်အခါ ရွေးချယ်ထားသော Network (TRC20 သို့မဟုတ် BNB / BEP20) နှင့် Admin Wallet လိပ်စာ မှန်ကန်မှုကို သေချာစွာ စစ်ဆေးပါ။",
+      "• ငွေလွှဲပြီးကြောင်း ပြေစာ Screenshot နှင့် ငွေလက်ခံမည့် ဘဏ်အကောင့် အချက်အလက်များကို မှန်ကန်တိကျစွာ ထည့်သွင်းပေးပါ။",
+      "• Blockchain Confirmation ရရှိပြီး Admin မှ စစ်ဆေးအတည်ပြုပြီးမှသာ သတ်မှတ်ဘဏ်အကောင့်သို့ ငွေလွှဲပေးပါမည်။"
+    ].join("\n");
+
+    const DEFAULT_CFG = {
+      rateMmk: 4550,
+      rateThb: 34.2,
+      trcAddr: "TYourTRC20ReceivingAddressHere123456",
+      trcQrUrl: "",
+      bnbAddr: "0xYourBNBBEP20ReceivingAddressHere1234",
+      bnbQrUrl: "",
+      fxList: DEFAULT_FX_ITEMS,
+      rulesText: DEFAULT_RULES_TEXT,
+      telegram: "@MyanmarDigitalExchange",
+      facebook: "Myanmar Digital Exchange",
+      email: "support@example.com · Daily 09:00 - 22:00",
+      tgBotToken: "",
+      tgChatId: ""
+    };
+
+    let currentUserFilter = "all";
+
+    function getConfig() {
+      const raw = localStorage.getItem("mde_gold_cfg");
+      if (!raw) return { ...DEFAULT_CFG, fxList: DEFAULT_FX_ITEMS.map(x => ({ ...x })) };
+      const parsed = JSON.parse(raw);
+      return {
+        ...DEFAULT_CFG,
+        ...parsed,
+        fxList: Array.isArray(parsed.fxList) && parsed.fxList.length
+          ? parsed.fxList
+          : DEFAULT_FX_ITEMS.map(x => ({ ...x }))
+      };
+    }
+
+    function getUsers() {
+      const raw = localStorage.getItem("mde_demo_users");
+      if (raw) return JSON.parse(raw);
+      const now = Date.now();
+      const seed = [
+        {
+          id: "USR-1001",
+          name: "Ko Kyaw",
+          email: "kyaw.test@gmail.com",
+          password: "User@123",
+          role: "user",
+          createdAt: now - 15 * 86400000,
+          lastLoginAt: now - 1 * 86400000,
+          loginCount: 8
+        },
+        {
+          id: "USR-1002",
+          name: "Ma Su",
+          email: "su.old@gmail.com",
+          password: "User@123",
+          role: "user",
+          createdAt: now - 40 * 86400000,
+          lastLoginAt: now - 14 * 86400000,
+          loginCount: 2
+        }
+      ];
+      localStorage.setItem("mde_demo_users", JSON.stringify(seed));
+      return seed;
+    }
+
+    function setUsers(list) {
+      localStorage.setItem("mde_demo_users", JSON.stringify(list));
+    }
+
+    function getSession() {
+      const raw = localStorage.getItem("mde_demo_session");
+      return raw ? JSON.parse(raw) : null;
+    }
+
+    function setSession(sess) {
+      if (!sess) localStorage.removeItem("mde_demo_session");
+      else localStorage.setItem("mde_demo_session", JSON.stringify(sess));
+    }
+
+    function getOrders() {
+      const raw = localStorage.getItem("mde_gold_orders");
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function setOrders(list) {
+      localStorage.setItem("mde_gold_orders", JSON.stringify(list));
+    }
+
+    async function sendTelegramText(token, chatId, text) {
+      if (!token || !chatId) return { ok: false, reason: "Bot Token နှင့် Chat ID မထည့်ရသေးပါ။" };
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text
+          })
+        });
+        const data = await res.json();
+        return { ok: Boolean(data.ok), reason: data.description || "" };
+      } catch (err) {
+        return { ok: false, reason: "Network / CORS ချိတ်ဆက်မှု မရရှိပါ။" };
+      }
+    }
+
+    async function sendTelegramOrderAlert(order, file) {
+      const cfg = getConfig();
+      const token = (cfg.tgBotToken || "").trim();
+      const chatId = (cfg.tgChatId || "").trim();
+      if (!token || !chatId) return;
+
+      const caption = [
+        "🔔 USDT ရောင်းချမှု Order အသစ် ကျလာပါပြီ!",
+        `• Order ID: ${order.orderId}`,
+        `• User: ${order.userName} (${order.userEmail})`,
+        `• Network: USDT ${order.network}`,
+        `• ပမာဏ: ${Number(order.amountUsdt).toLocaleString()} USDT`,
+        `• ပေးချေရမည့်ငွေ: ${Number(order.payoutAmount).toLocaleString()} ${order.currency} (Rate: ${Number(order.rate).toLocaleString()})`,
+        `• ဘဏ်: ${order.bank}`,
+        `• အမည်: ${order.holder}`,
+        `• Account: ${order.accNo}`,
+        `• Tx Hash: ${order.txHash}`
+      ].join("\n");
+
+      if (file) {
+        try {
+          const fd = new FormData();
+          fd.append("chat_id", chatId);
+          fd.append("photo", file);
+          fd.append("caption", caption);
+          const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, {
+            method: "POST",
+            body: fd
+          });
+          const data = await res.json();
+          if (data.ok) return;
+        } catch (err) {
+          // Fallback to text message below
+        }
+      }
+
+      await sendTelegramText(token, chatId, caption);
+    }
+
+    async function testTelegramAlert() {
+      const tokenInput = document.getElementById("setTgBotToken").value.trim();
+      const chatInput = document.getElementById("setTgChatId").value.trim();
+      const cfg = getConfig();
+      const token = tokenInput || (cfg.tgBotToken || "").trim();
+      const chatId = chatInput || (cfg.tgChatId || "").trim();
+
+      const result = await sendTelegramText(
+        token,
+        chatId,
+        "✅ Myanmar Digital Exchange Admin Telegram Bot စမ်းသပ်စာ ချိတ်ဆက်မှု အောင်မြင်ပါသည်။"
+      );
+      if (result.ok) {
+        alert("Telegram ထဲ စမ်းသပ်စာ ပို့ပြီးပါပြီ။ ဖုန်း Telegram ကို စစ်ဆေးကြည့်ပါ။");
+      } else {
+        alert("Telegram ပို့မရပါ — " + (result.reason || "Token / Chat ID စစ်ဆေးပါ။"));
+      }
+    }
+
+    function showAuthRedAlert(message, errorFieldIds = []) {
+      const alertEl = document.getElementById("authRedAlert");
+      alertEl.textContent = "⚠ " + message;
+      alertEl.classList.add("show");
+      ["authName", "authEmail", "authPass"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("input-error");
+      });
+      errorFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("input-error");
+      });
+    }
+
+    function clearAuthError(fieldId) {
+      const el = document.getElementById(fieldId);
+      if (el) el.classList.remove("input-error");
+      const anyErr = ["authName", "authEmail", "authPass"].some(id => {
+        const f = document.getElementById(id);
+        return f && f.classList.contains("input-error");
+      });
+      if (!anyErr) {
+        const alertEl = document.getElementById("authRedAlert");
+        alertEl.textContent = "";
+        alertEl.classList.remove("show");
+      }
+    }
+
+    function switchAuthMode(mode) {
+      const isReg = mode === "register";
+      document.getElementById("modeLoginBtn").classList.toggle("active", !isReg);
+      document.getElementById("modeRegBtn").classList.toggle("active", isReg);
+      document.getElementById("regNameWrap").style.display = isReg ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = isReg ? "အကောင့်ဖွင့်မည်" : "Login ဝင်မည်";
+      clearAuthError("authName");
+      clearAuthError("authEmail");
+      clearAuthError("authPass");
+      const alertEl = document.getElementById("authRedAlert");
+      alertEl.textContent = "";
+      alertEl.classList.remove("show");
+    }
+
+    function submitAuth() {
+      const isReg = document.getElementById("modeRegBtn").classList.contains("active");
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+
+      if (!email && !pass) {
+        showAuthRedAlert("Gmail / Email နှင့် Password ထည့်သွင်းပေးပါ။", ["authEmail", "authPass"]);
+        return;
+      }
+      if (!email) {
+        showAuthRedAlert("Gmail / Email ထည့်သွင်းပေးပါ။", ["authEmail"]);
+        return;
+      }
+      if (!pass) {
+        showAuthRedAlert("Password ထည့်သွင်းပေးပါ။", ["authPass"]);
+        return;
+      }
+      if (pass.length < MIN_PASS_LEN) {
+        showAuthRedAlert(`Password သည် အနည်းဆုံး ${MIN_PASS_LEN} လုံး ရှိရပါမည်။ (ယခု ${pass.length} လုံးသာ ထည့်ထားပါသည်)`, ["authPass"]);
+        return;
+      }
+
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS && !isReg) {
+        setSession({ email: ADMIN_EMAIL, name: "Admin", role: "admin" });
+        document.getElementById("authPass").value = "";
+        syncAuthUi();
+        return;
+      }
+
+      const users = getUsers();
+      const now = Date.now();
+
+      if (isReg) {
+        if (!name) {
+          showAuthRedAlert("အမည်အပြည့်အစုံ ထည့်သွင်းပေးပါ။", ["authName"]);
+          return;
+        }
+        if (users.some(u => u.email === email) || email === ADMIN_EMAIL) {
+          showAuthRedAlert("ဤ Gmail ဖြင့် အကောင့်ရှိပြီးသား ဖြစ်ပါသည်။ Login ဝင်၍ အသုံးပြုပါ။", ["authEmail"]);
+          return;
+        }
+        const newUser = {
+          id: "USR-" + Math.floor(1000 + Math.random() * 9000),
+          name,
+          email,
+          password: pass,
+          role: "user",
+          createdAt: now,
+          lastLoginAt: now,
+          loginCount: 1
+        };
+        users.unshift(newUser);
+        setUsers(users);
+        setSession({ id: newUser.id, email: newUser.email, name: newUser.name, role: "user" });
+        document.getElementById("authName").value = "";
+        document.getElementById("authPass").value = "";
+        syncAuthUi();
+      } else {
+        const idx = users.findIndex(u => u.email === email && u.password === pass);
+        if (idx === -1) {
+          const emailExists = users.some(u => u.email === email) || email === ADMIN_EMAIL;
+          if (emailExists) {
+            showAuthRedAlert("Password မှားယွင်းနေပါသည်။ ထပ်မံစစ်ဆေးပြီး မှန်ကန်စွာ ထည့်သွင်းပါ။", ["authPass"]);
+          } else {
+            showAuthRedAlert("Gmail သို့မဟုတ် Password မှားယွင်းနေပါသည်။ မှန်ကန်စွာ ပြန်လည်ထည့်သွင်းပါ။", ["authEmail", "authPass"]);
+          }
+          return;
+        }
+        users[idx].lastLoginAt = now;
+        users[idx].loginCount = (users[idx].loginCount || 0) + 1;
+        setUsers(users);
+        setSession({ id: users[idx].id, email: users[idx].email, name: users[idx].name, role: "user" });
+        document.getElementById("authPass").value = "";
+        syncAuthUi();
+      }
+    }
+
+    function logoutUser() {
+      setSession(null);
+      syncAuthUi();
+    }
+
+    function syncAuthUi() {
+      const sess = getSession();
+      const authBox = document.getElementById("authBox");
+      const appContent = document.getElementById("appContent");
+      const sessionBar = document.getElementById("sessionBar");
+
+      if (!sess) {
+        authBox.style.display = "block";
+        appContent.style.display = "none";
+        sessionBar.innerHTML = `
+          <div><span class="auth-user-pill">Guest</span> <span class="muted-note">အသုံးပြုရန် Gmail / Password ဖြင့် ဝင်ပါ။</span></div>
+          <span class="muted-note">Local Demo Mode</span>
+        `;
+        return;
+      }
+
+      authBox.style.display = "none";
+      appContent.style.display = "block";
+
+      const isAdmin = sess.role === "admin";
+      sessionBar.innerHTML = `
+        <div>
+          <span class="auth-user-pill">${isAdmin ? "ADMIN" : "USER"} · ${esc(sess.name)}</span>
+          <span class="muted-note">${esc(sess.email)}</span>
+        </div>
+        <button type="button" class="small-btn danger" onclick="logoutUser()">ထွက်မည် (Logout)</button>
+      `;
+
+      document.querySelectorAll('#mainTabs .tab-btn[data-role="admin"]').forEach(btn => {
+        btn.style.display = isAdmin ? "block" : "none";
+      });
+
+      const activeTab = document.querySelector(".panel.active");
+      if (!isAdmin && activeTab && activeTab.id === "adminTab") {
+        const firstBtn = document.querySelector('#mainTabs .tab-btn[data-tab="sellTab"]');
+        openTab("sellTab", firstBtn);
+      } else {
+        renderDepositInfo();
+        recalcPayout();
+        renderInternationalCurrencies();
+        renderRulesAndContact();
+        renderMyOrders();
+        if (isAdmin) {
+          loadAdminSettingsForm();
+        }
+      }
+    }
+
+    function openTab(tabId, btn) {
+      const sess = getSession();
+      if (tabId === "adminTab" && (!sess || sess.role !== "admin")) {
+        alert("Admin စီမံခန့်ခွဲမှု ကို Admin Account ဖြင့်သာ ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်။");
+        return;
+      }
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
+
+      if (tabId === "sellTab") renderMyOrders();
+      if (tabId === "fxTab") renderInternationalCurrencies();
+      if (tabId === "adminRateTab") renderDedicatedRates();
+      if (tabId === "liveTab") loadTop20Prices();
+      if (tabId === "adminTab") loadAdminSettingsForm();
+      if (tabId === "rulesTab") renderRulesAndContact();
+      renderDepositInfo();
+      recalcPayout();
+    }
+
+    function renderRulesAndContact() {
+      const cfg = getConfig();
+      document.getElementById("rulesTextDisplay").textContent = cfg.rulesText || DEFAULT_RULES_TEXT;
+      document.getElementById("contactCardsDisplay").innerHTML = `
+        <div class="contact-item">
+          <div class="contact-label">TELEGRAM</div>
+          <div>${esc(cfg.telegram || "-")}</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">FACEBOOK PAGE</div>
+          <div>${esc(cfg.facebook || "-")}</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">EMAIL & SUPPORT HOURS</div>
+          <div>${esc(cfg.email || "-")}</div>
+        </div>
+      `;
+    }
+
+    function renderInternationalCurrencies() {
+      const cfg = getConfig();
+      const listEl = document.getElementById("fxCardsList");
+      listEl.innerHTML = cfg.fxList.map(item => {
+        const isDown = String(item.buyChg || "").includes("-") || String(item.sellChg || "").includes("-") || item.up === false;
+        const cls = isDown ? "fx-delta-down" : "fx-delta-up";
+        return `
+          <div class="fx-card">
+            <svg class="fx-card-kanok" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 4 C16 4, 4 16, 4 32 C8 20, 16 12, 28 10 C20 14, 16 20, 14 28 C18 20, 24 16, 32 14 Z" fill="#f7d972" />
+            </svg>
+            <div>
+              <div class="fx-code">${esc(item.code)}</div>
+              <div class="fx-unit">${esc(item.unit)}</div>
+              <div class="fx-fullname">${esc(item.name)}</div>
+            </div>
+            <div class="fx-col">
+              <div class="fx-col-label">Buy(MMK)</div>
+              <div class="fx-val">${Number(item.buy).toLocaleString()}</div>
+              <div class="${cls}">${esc(item.buyChg)}</div>
+            </div>
+            <div class="fx-col">
+              <div class="fx-col-label">Sell(MMK)</div>
+              <div class="fx-val">${Number(item.sell).toLocaleString()}</div>
+              <div class="${cls}">${esc(item.sellChg)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function populateBanks() {
+      const cur = document.getElementById("fiatCurrency").value;
+      const sel = document.getElementById("bankSelect");
+      const banks = BANKS_BY_CURRENCY[cur] || [];
+      sel.innerHTML = banks.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+    }
+
+    function pickAmount(val, btn) {
+      document.getElementById("usdtAmount").value = val;
+      document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      recalcPayout();
+    }
+
+    function renderDepositInfo() {
+      const cfg = getConfig();
+      const net = document.getElementById("networkSelect").value;
+      const isTrc = net === "TRC20";
+      const addr = isTrc ? cfg.trcAddr : cfg.bnbAddr;
+      const qr = isTrc ? cfg.trcQrUrl : cfg.bnbQrUrl;
+
+      let html = `
+        <div><strong>ရွေးချယ်ထားသော Network:</strong> USDT ${esc(net)} (${isTrc ? "TRC20" : "BNB / BEP20"})</div>
+        <code class="addr-code">${esc(addr)}</code>
+      `;
+      if (qr) {
+        html += `<div style="margin-top:10px; font-size:12px; color:#cbd5e1;"><strong>USDT ${esc(net)} QR Code:</strong></div>`;
+        html += `<img src="${esc(qr)}" alt="USDT ${esc(net)} QR" class="qr-preview" onerror="this.style.display='none'" />`;
+      } else {
+        html += `<div class="muted-note" style="margin-top:8px;">USDT ${esc(net)} QR Link မထည့်ရသေးပါ (Admin စီမံခန့်ခွဲမှု မှ ထည့်နိုင်သည်)။</div>`;
+      }
+      document.getElementById("depositBox").innerHTML = html;
+    }
+
+    function isAmountValid(amt) {
+      return typeof amt === "number" && !Number.isNaN(amt) && amt >= MIN_USDT && amt <= MAX_USDT;
+    }
+
+    function recalcPayout() {
+      const cfg = getConfig();
+      const amtInput = document.getElementById("usdtAmount");
+      const msgEl = document.getElementById("limitStatusMsg");
+      const sumBox = document.getElementById("payoutSummary");
+      const submitBtn = document.getElementById("submitSellBtn");
+
+      const amt = parseFloat(amtInput.value);
+      const cur = document.getElementById("fiatCurrency").value;
+      const rate = cur === "MMK" ? cfg.rateMmk : cfg.rateThb;
+      const safeAmt = Number.isNaN(amt) ? 0 : amt;
+      const total = safeAmt * rate;
+      const valid = isAmountValid(amt);
+
+      if (!valid) {
+        amtInput.classList.add("input-error");
+        msgEl.className = "limit-msg error";
+        msgEl.textContent = amt < MIN_USDT || Number.isNaN(amt)
+          ? "အနည်းဆုံး ပမာဏ $1,000 ထက် နည်းနေပါသည်။ ($1,000 မှ $100,000 အတွင်းသာ တင်နိုင်ပါသည်)"
+          : "အများဆုံး ပမာဏ $100,000 ထက် ကျော်လွန်နေပါသည်။ ($1,000 မှ $100,000 အတွင်းသာ တင်နိုင်ပါသည်)";
+        sumBox.classList.add("error-box");
+        submitBtn.disabled = true;
+      } else {
+        amtInput.classList.remove("input-error");
+        msgEl.className = "limit-msg";
+        msgEl.textContent = "ပမာဏ သတ်မှတ်ချက် မှန်ကန်ပါသည် ($1,000 – $100,000)။";
+        sumBox.classList.remove("error-box");
+        submitBtn.disabled = false;
+      }
+
+      sumBox.innerHTML = `
+        <div class="summary-line">
+          <span>ရောင်းချမည့် ပမာဏ</span>
+          <span>${safeAmt.toLocaleString()} USDT</span>
+        </div>
+        <div class="summary-line">
+          <span>Admin ဝယ်ဈေး (1 USDT)</span>
+          <span>${Number(rate).toLocaleString()} ${esc(cur)}</span>
+        </div>
+        <div class="summary-line">
+          <span>လက်ခံရရှိမည့် ပမာဏ</span>
+          <span>${total.toLocaleString()} ${esc(cur)}</span>
+        </div>
+      `;
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result || "");
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function createSellOrder() {
+      const sess = getSession();
+      if (!sess) {
+        alert("Order တင်ရန် Login အရင်ဝင်ပါ။");
+        return;
+      }
+
+      const network = document.getElementById("networkSelect").value;
+      const amount = parseFloat(document.getElementById("usdtAmount").value);
+      const currency = document.getElementById("fiatCurrency").value;
+      const bank = document.getElementById("bankSelect").value;
+      const holder = document.getElementById("accHolder").value.trim();
+      const accNo = document.getElementById("accNumber").value.trim();
+      const txHash = document.getElementById("txHashInput").value.trim();
+      const file = document.getElementById("receiptInput").files[0];
+
+      recalcPayout();
+      if (!isAmountValid(amount)) return;
+      if (!file) {
+        alert("ငွေလွှဲပြေစာ Screenshot ထည့်သွင်းပေးပါ။");
+        return;
+      }
+      if (!holder || !accNo) {
+        alert("ငွေလက်ခံမည့် ဘဏ်အကောင့် အမည်နှင့် နံပါတ်ကို ပြည့်စုံစွာ ထည့်သွင်းပါ။");
+        return;
+      }
+
+      const cfg = getConfig();
+      const rate = currency === "MMK" ? cfg.rateMmk : cfg.rateThb;
+      const receiptDataUrl = await readFileAsDataUrl(file);
+      const orderId = "SELL-" + Math.floor(100000 + Math.random() * 900000);
+
+      const order = {
+        orderId,
+        userEmail: sess.email,
+        userName: sess.name,
+        type: "SELL_USDT",
+        network,
+        amountUsdt: amount,
+        currency,
+        rate,
+        payoutAmount: amount * rate,
+        bank,
+        holder,
+        accNo,
+        txHash: txHash || "-",
+        receiptName: file.name,
+        receiptDataUrl,
+        status: "Pending",
+        createdAt: new Date().toLocaleString()
+      };
+
+      const orders = getOrders();
+      orders.unshift(order);
+      setOrders(orders);
+
+      await sendTelegramOrderAlert(order, file);
+
+      document.getElementById("orderReceiptBanner").innerHTML = `
+        <div class="order-box">
+          <div class="order-head">
+            <strong>Order တင်သွင်းပြီးပါပြီ · ${esc(orderId)}</strong>
+            <span class="badge">${esc(order.status)}</span>
+          </div>
+          <div>ရောင်းချပမာဏ: <strong>${amount.toLocaleString()} USDT</strong> (${esc(network)})</div>
+          <div>လက်ခံရမည့် ဘဏ်: <strong>${esc(bank)}</strong> (${esc(currency)})</div>
+          <div>ခန့်မှန်းရငွေ: <strong>${order.payoutAmount.toLocaleString()} ${esc(currency)}</strong></div>
+          <div>ပြေစာဖိုင်: <strong>${esc(file.name)}</strong></div>
+        </div>
+      `;
+
+      document.getElementById("accHolder").value = "";
+      document.getElementById("accNumber").value = "";
+      document.getElementById("txHashInput").value = "";
+      document.getElementById("receiptInput").value = "";
+
+      renderMyOrders();
+    }
+
+    function renderMyOrders() {
+      const sess = getSession();
+      const box = document.getElementById("myOrdersContainer");
+      if (!box) return;
+      if (!sess) {
+        box.innerHTML = `<p class="muted-note">Login ဝင်ပြီးမှ Order မှတ်တမ်း ကြည့်နိုင်ပါသည်။</p>`;
+        return;
+      }
+      const mine = getOrders().filter(o => o.userEmail === sess.email);
+      if (!mine.length) {
+        box.innerHTML = `<p class="muted-note">သင်တင်ထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>`;
+        return;
+      }
+      box.innerHTML = mine.map(o => {
+        const isPaid = o.status.includes("ငွေလွှဲပြီး") || o.status.includes("ပြီးစီး");
+        return `
+          <div class="order-box">
+            <div class="order-head">
+              <strong>${esc(o.orderId)} · ${Number(o.amountUsdt).toLocaleString()} USDT (${esc(o.network)})</strong>
+              <span class="badge ${isPaid ? "paid" : ""}">${esc(o.status)}</span>
+            </div>
+            <div>ရရှိမည့်ပမာဏ: <strong>${Number(o.payoutAmount).toLocaleString()} ${esc(o.currency)}</strong></div>
+            <div>ဘဏ်အကောင့်: <strong>${esc(o.bank)}</strong> · ${esc(o.holder)} (${esc(o.accNo)})</div>
+            <div class="muted-note">တင်ခဲ့သည့်အချိန်: ${esc(o.createdAt)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDedicatedRates() {
+      const cfg = getConfig();
+      document.getElementById("dedicatedRateCards").innerHTML = `
+        <div class="rate-box">
+          <div class="muted-note">ADMIN ဝယ်ဈေး (MMK)</div>
+          <div class="rate-big">${Number(cfg.rateMmk).toLocaleString()} MMK</div>
+          <div class="muted-note">1 USDT ရောင်းချလျှင် Admin မှ ဝယ်ယူသည့် ဈေးနှုန်း</div>
+        </div>
+        <div class="rate-box">
+          <div class="muted-note">ADMIN ဝယ်ဈေး (THB)</div>
+          <div class="rate-big">${Number(cfg.rateThb).toLocaleString()} THB</div>
+          <div class="muted-note">1 USDT ရောင်းချလျှင် Admin မှ ဝယ်ယူသည့် ဈေးနှုန်း</div>
+        </div>
+      `;
+    }
+
+    function renderTop20Rows(priceMap, sourceLabel) {
+      document.getElementById("liveStatusText").textContent = sourceLabel;
+      document.getElementById("top20List").innerHTML = TOP_20_COINS.map(c => {
+        const entry = priceMap[c.id] || { usd: c.fallbackUsd, chg: c.fallbackChg };
+        const priceStr = entry.usd >= 1
+          ? "$" + Number(entry.usd).toLocaleString(undefined, { maximumFractionDigits: 2 })
+          : "$" + Number(entry.usd).toLocaleString(undefined, { maximumFractionDigits: 4 });
+        const chgVal = Number(entry.chg || 0);
+        const chgClass = chgVal >= 0 ? "chg-up" : "chg-down";
+        const sign = chgVal >= 0 ? "+" : "";
+        return `
+          <div class="coin-row">
+            <div>
+              <span class="coin-name">${esc(c.name)}</span>
+              <span class="coin-sym">${esc(c.symbol)}</span>
+            </div>
+            <div class="coin-price">
+              <div>${priceStr}</div>
+              <div class="${chgClass}">${sign}${chgVal.toFixed(2)}%</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadTop20Prices() {
+      const fallbackMap = {};
+      TOP_20_COINS.forEach(c => {
+        fallbackMap[c.id] = { usd: c.fallbackUsd, chg: c.fallbackChg };
+      });
+      renderTop20Rows(fallbackMap, "Live ဈေးနှုန်းများ ဆွဲယူနေပါသည်...");
+
+      const ids = TOP_20_COINS.map(c => c.id).join(",");
+      try {
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd&include_24hr_change=true`);
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const liveMap = {};
+        TOP_20_COINS.forEach(c => {
+          if (data[c.id] && typeof data[c.id].usd === "number") {
+            liveMap[c.id] = {
+              usd: data[c.id].usd,
+              chg: data[c.id].usd_24h_change || 0
+            };
+          } else {
+            liveMap[c.id] = { usd: c.fallbackUsd, chg: c.fallbackChg };
+          }
+        });
+        renderTop20Rows(liveMap, "CoinGecko Live Market Data");
+      } catch (err) {
+        renderTop20Rows(fallbackMap, "Offline / Reference ဈေးနှုန်းများ");
+      }
+    }
+
+    function renderFxAdminEditor(fxList) {
+      const editorEl = document.getElementById("fxAdminEditorList");
+      editorEl.innerHTML = fxList.map((item, idx) => `
+        <div class="fx-edit-card">
+          <div class="fx-edit-head">${esc(item.code)} · ${esc(item.name)} (${esc(item.unit)})</div>
+          <div class="row-2">
+            <div>
+              <label>Buy (MMK)</label>
+              <input type="number" step="any" id="fxBuy_${idx}" value="${esc(item.buy)}" />
+            </div>
+            <div>
+              <label>Sell (MMK)</label>
+              <input type="number" step="any" id="fxSell_${idx}" value="${esc(item.sell)}" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <label>Buy အတက်/အကျ</label>
+              <input type="text" id="fxBuyChg_${idx}" value="${esc(item.buyChg)}" placeholder="ဥပမာ - +150↑" />
+            </div>
+            <div>
+              <label>Sell အတက်/အကျ</label>
+              <input type="text" id="fxSellChg_${idx}" value="${esc(item.sellChg)}" placeholder="ဥပမာ - +215↑" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loadAdminSettingsForm() {
+      const cfg = getConfig();
+      document.getElementById("setRateMmk").value = cfg.rateMmk;
+      document.getElementById("setRateThb").value = cfg.rateThb;
+      document.getElementById("setTrcAddr").value = cfg.trcAddr;
+      document.getElementById("setTrcQrUrl").value = cfg.trcQrUrl;
+      document.getElementById("setBnbAddr").value = cfg.bnbAddr;
+      document.getElementById("setBnbQrUrl").value = cfg.bnbQrUrl;
+
+      document.getElementById("setRulesText").value = cfg.rulesText || DEFAULT_RULES_TEXT;
+      document.getElementById("setTelegram").value = cfg.telegram || "";
+      document.getElementById("setFacebook").value = cfg.facebook || "";
+      document.getElementById("setEmail").value = cfg.email || "";
+      document.getElementById("setTgBotToken").value = cfg.tgBotToken || "";
+      document.getElementById("setTgChatId").value = cfg.tgChatId || "";
+
+      renderFxAdminEditor(cfg.fxList);
+      renderUsersForAdmin();
+      renderOrdersForAdmin();
+    }
+
+    function saveAdminConfig() {
+      const prev = getConfig();
+      const updatedFxList = prev.fxList.map((item, idx) => {
+        const buyVal = parseFloat(document.getElementById(`fxBuy_${idx}`).value);
+        const sellVal = parseFloat(document.getElementById(`fxSell_${idx}`).value);
+        const buyChgVal = document.getElementById(`fxBuyChg_${idx}`).value.trim();
+        const sellChgVal = document.getElementById(`fxSellChg_${idx}`).value.trim();
+        const isDown = buyChgVal.includes("-") || sellChgVal.includes("-");
+        return {
+          ...item,
+          buy: Number.isNaN(buyVal) ? item.buy : buyVal,
+          sell: Number.isNaN(sellVal) ? item.sell : sellVal,
+          buyChg: buyChgVal || item.buyChg,
+          sellChg: sellChgVal || item.sellChg,
+          up: !isDown
+        };
+      });
+
+      const cfg = {
+        rateMmk: parseFloat(document.getElementById("setRateMmk").value) || DEFAULT_CFG.rateMmk,
+        rateThb: parseFloat(document.getElementById("setRateThb").value) || DEFAULT_CFG.rateThb,
+        trcAddr: document.getElementById("setTrcAddr").value.trim() || DEFAULT_CFG.trcAddr,
+        trcQrUrl: document.getElementById("setTrcQrUrl").value.trim(),
+        bnbAddr: document.getElementById("setBnbAddr").value.trim() || DEFAULT_CFG.bnbAddr,
+        bnbQrUrl: document.getElementById("setBnbQrUrl").value.trim(),
+        fxList: updatedFxList,
+        rulesText: document.getElementById("setRulesText").value,
+        telegram: document.getElementById("setTelegram").value.trim(),
+        facebook: document.getElementById("setFacebook").value.trim(),
+        email: document.getElementById("setEmail").value.trim(),
+        tgBotToken: document.getElementById("setTgBotToken").value.trim(),
+        tgChatId: document.getElementById("setTgChatId").value.trim()
+      };
+
+      localStorage.setItem("mde_gold_cfg", JSON.stringify(cfg));
+      alert("Admin Settings သိမ်းဆည်းပြီးပါပြီ။");
+      renderDepositInfo();
+      recalcPayout();
+      renderDedicatedRates();
+      renderInternationalCurrencies();
+      renderRulesAndContact();
+    }
+
+    function setUserFilter(mode) {
+      currentUserFilter = mode;
+      document.getElementById("filterAllBtn").classList.toggle("gold", mode === "all");
+      document.getElementById("filterActiveBtn").classList.toggle("gold", mode === "active");
+      document.getElementById("filterInactiveBtn").classList.toggle("gold", mode === "inactive");
+      renderUsersForAdmin();
+    }
+
+    function deleteDemoUser(email) {
+      if (!confirm(`${email} အကောင့်ကို ဖျက်ချမှာ သေချာပါသလား?`)) return;
+      const filtered = getUsers().filter(u => u.email !== email);
+      setUsers(filtered);
+      renderUsersForAdmin();
+    }
+
+    function renderUsersForAdmin() {
+      const box = document.getElementById("usersContainer");
+      const users = getUsers();
+      const sevenDaysMs = 7 * 86400000;
+      const now = Date.now();
+
+      const list = users.filter(u => {
+        const isFrequent = (now - (u.lastLoginAt || u.createdAt || now)) <= sevenDaysMs;
+        if (currentUserFilter === "active") return isFrequent;
+        if (currentUserFilter === "inactive") return !isFrequent;
+        return true;
+      });
+
+      if (!list.length) {
+        box.innerHTML = `<p class="muted-note">ဤအုပ်စုထဲတွင် အသုံးပြုသူ မရှိပါ။</p>`;
+        return;
+      }
+
+      box.innerHTML = list.map(u => {
+        const daysAgo = Math.max(0, Math.floor((now - (u.lastLoginAt || u.createdAt || now)) / 86400000));
+        const groupLabel = daysAgo <= 7 ? "မကြာခဏဝင်သူ" : `ဝင်တာကြာသူ (${daysAgo} ရက်ကြာ)`;
+        return `
+          <div class="user-card">
+            <div class="order-head">
+              <div><strong>${esc(u.name)}</strong> · <span style="color:var(--gold-bright);">${esc(u.email)}</span></div>
+              <span class="badge">${esc(groupLabel)}</span>
+            </div>
+            <div class="muted-note">
+              ဝင်ခဲ့သည့်အကြိမ်: ${Number(u.loginCount || 1)} ကြိမ် · နောက်ဆုံးဝင်ရောက်မှု: ${new Date(u.lastLoginAt || u.createdAt).toLocaleDateString()}
+            </div>
+            <div style="margin-top:8px;">
+              <button type="button" class="small-btn danger" onclick="deleteDemoUser('${esc(u.email)}')">Account ဖျက်ချမည်</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changeOrderStatus(orderId, status) {
+      const updated = getOrders().map(o => o.orderId === orderId ? { ...o, status } : o);
+      setOrders(updated);
+      renderOrdersForAdmin();
+      renderMyOrders();
+    }
+
+    function renderOrdersForAdmin() {
+      const list = getOrders();
+      const box = document.getElementById("ordersContainer");
+      if (!list.length) {
+        box.innerHTML = `<p class="muted-note">Order တင်ထားခြင်း မရှိသေးပါ။</p>`;
+        return;
+      }
+
+      box.innerHTML = list.map(o => {
+        const opts = STATUS_OPTIONS.map(st =>
+          `<option value="${esc(st)}" ${o.status === st ? "selected" : ""}>${esc(st)}</option>`
+        ).join("");
+        const imgTag = o.receiptDataUrl
+          ? `<img src="${o.receiptDataUrl}" alt="Receipt" class="receipt-thumb" />`
+          : "";
+        const isPaid = o.status.includes("ငွေလွှဲပြီး") || o.status.includes("ပြီးစီး");
+
+        return `
+          <div class="order-box">
+            <div class="order-head">
+              <strong>${esc(o.orderId)} · ${Number(o.amountUsdt).toLocaleString()} USDT (${esc(o.network)})</strong>
+              <span class="badge ${isPaid ? "paid" : ""}">${esc(o.status)}</span>
+            </div>
+            <div>တင်သူ: <strong>${esc(o.userName || "-")}</strong> (${esc(o.userEmail || "-")})</div>
+            <div>ပေးချေရမည့် ပမာဏ: <strong>${Number(o.payoutAmount).toLocaleString()} ${esc(o.currency)}</strong> (Rate: ${Number(o.rate).toLocaleString()})</div>
+            <div>ဘဏ်: <strong>${esc(o.bank)}</strong> | အမည်: <strong>${esc(o.holder)}</strong> | Acc: <strong>${esc(o.accNo)}</strong></div>
+            <div>Tx Hash: <code>${esc(o.txHash)}</code> | ပြေစာ: ${esc(o.receiptName)}</div>
+            ${imgTag}
+            <div style="margin-top: 10px;">
+              <label style="display:inline-block; margin-right:8px;">Status ပြောင်းရန်:</label>
+              <select style="width:auto; display:inline-block; margin-bottom:0;" onchange="changeOrderStatus('${esc(o.orderId)}', this.value)">
+                ${opts}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function esc(v) {
+      return String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    populateBanks();
+    syncAuthUi();
+  </script>
+</body>
+</html>
