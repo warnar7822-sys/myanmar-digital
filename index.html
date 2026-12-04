@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Myanmar Digital Exchange · USDT Sell Desk</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg-dark: #06080c;
@@ -890,6 +891,7 @@
       <!-- NAVIGATION TABS -->
       <div class="tabs" id="mainTabs">
         <button class="tab-btn active" data-tab="sellTab" onclick="openTab('sellTab', this)">USDT ရောင်းချရန်</button>
+        <button class="tab-btn" data-tab="myOrdersTab" onclick="openTab('myOrdersTab', this)">Order ကြည့်ရန်</button>
         <button class="tab-btn" data-tab="fxTab" onclick="openTab('fxTab', this)">နိုင်ငံတကာ ငွေကြေးဈေးနှုန်းများ</button>
         <button class="tab-btn" data-tab="adminRateTab" onclick="openTab('adminRateTab', this)">Admin ဝယ်ဈေး</button>
         <button class="tab-btn" data-tab="liveTab" onclick="openTab('liveTab', this)">Live Market</button>
@@ -917,10 +919,10 @@
         <input type="number" id="usdtAmount" value="1000" min="1000" max="100000" step="any" oninput="recalcPayout()" />
         <div id="limitStatusMsg" class="limit-msg">အနည်းဆုံး $1,000 မှ အများဆုံး $100,000 အထိ လက်ခံပါသည်။</div>
 
-        <div class="sec-title">03 · USDT လွှဲပို့ရန် လိပ်စာ & QR (Admin Deposit)</div>
+        <div class="sec-title">03 · USDT လွှဲပို့ရန် လိပ်စာ &amp; QR (Admin Deposit)</div>
         <div class="wallet-card" id="depositBox"></div>
 
-        <div class="sec-title">04 · ပြေစာ (Screenshot) & Transaction ID ထည့်ရန်</div>
+        <div class="sec-title">04 · ပြေစာ (Screenshot) &amp; Transaction ID ထည့်ရန်</div>
         <label for="receiptInput">ငွေလွှဲပြေစာ Screenshot</label>
         <input type="file" id="receiptInput" accept="image/*" />
 
@@ -964,6 +966,18 @@
         <div id="myOrdersContainer"></div>
       </div>
 
+      <!-- 1B. SELLER DEDICATED ORDER VIEW TAB -->
+      <div id="myOrdersTab" class="panel">
+        <div class="fx-header-bar">
+          <div class="sec-title" style="margin:0;">ကျွန်ုပ်၏ Order ကြည့်ရန်</div>
+          <button type="button" class="small-btn" onclick="renderMyOrders()">Refresh လုပ်မည်</button>
+        </div>
+        <p class="muted-note" style="margin-top:0; margin-bottom:12px;">
+          သင်တင်ထားသော USDT ရောင်းချမှု Order များနှင့် Admin မှ စစ်ဆေး/ငွေလွှဲပြီးစီးမှု Status များကို ဤနေရာတွင် သီးသန့် ကြည့်ရှုနိုင်ပါသည်။
+        </p>
+        <div id="myOrdersTabContainer"></div>
+      </div>
+
       <!-- 2. INTERNATIONAL CURRENCY PRICES TAB -->
       <div id="fxTab" class="panel">
         <div class="fx-header-bar">
@@ -994,7 +1008,7 @@
 
       <!-- 5. ADMIN DASHBOARD TAB -->
       <div id="adminTab" class="panel">
-        <div class="sec-title">Admin ဝယ်ဈေး & လက်ခံ Wallet သတ်မှတ်ချက်</div>
+        <div class="sec-title">Admin ဝယ်ဈေး &amp; လက်ခံ Wallet သတ်မှတ်ချက်</div>
         <div class="row-2">
           <div>
             <label for="setRateMmk">Admin ဝယ်ဈေး (1 USDT = ? MMK)</label>
@@ -1021,7 +1035,7 @@
         <div class="sec-title" style="margin-top: 18px;">နိုင်ငံတကာ ငွေကြေး ဈေးနှုန်းနှင့် အတက်အကျ ပြင်ရန်</div>
         <div id="fxAdminEditorList"></div>
 
-        <div class="sec-title" style="margin-top: 18px;">သတိပေးချက် / စည်းကမ်းချက် & ဆက်သွယ်ရန် ပြင်ရန်</div>
+        <div class="sec-title" style="margin-top: 18px;">သတိပေးချက် / စည်းကမ်းချက် &amp; ဆက်သွယ်ရန် ပြင်ရန်</div>
         <label for="setRulesText">သတိပေးချက်နှင့် စည်းကမ်းချက်များ</label>
         <textarea id="setRulesText"></textarea>
 
@@ -1047,7 +1061,7 @@
           </div>
           <div>
             <label for="setTgChatId">Admin Telegram Chat ID</label>
-            <input type="text" id="setTgChatId" placeholder="ဥပမာ - 123456789 သို့မဟုတ် -100..." />
+            <input type="text" id="setTgChatId" placeholder="8756874020" />
           </div>
         </div>
         <button type="button" class="small-btn gold" style="margin-bottom:14px;" onclick="testTelegramAlert()">Telegram စမ်းသပ်စာ ပို့ကြည့်မည်</button>
@@ -1084,6 +1098,7 @@
     const STATUS_OPTIONS = ["Pending", "စစ်ဆေးနေ", "အတည်ပြုပြီး", "ငွေလွှဲပြီး / ပြီးစီး", "ပယ်ဖျက်"];
     const ADMIN_EMAIL = "admin@myanmardex.com";
     const ADMIN_PASS = "Admin@123";
+    const DEFAULT_TG_CHAT_ID = "8756874020";
 
     const BANKS_BY_CURRENCY = {
       MMK: [
@@ -1158,27 +1173,42 @@
       facebook: "Myanmar Digital Exchange",
       email: "support@example.com · Daily 09:00 - 22:00",
       tgBotToken: "",
-      tgChatId: ""
+      tgChatId: DEFAULT_TG_CHAT_ID
     };
 
     let currentUserFilter = "all";
 
+    if (window.Telegram && window.Telegram.WebApp) {
+      try {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      } catch (e) {}
+    }
+
     function getConfig() {
-      const raw = localStorage.getItem("mde_gold_cfg");
-      if (!raw) return { ...DEFAULT_CFG, fxList: DEFAULT_FX_ITEMS.map(x => ({ ...x })) };
-      const parsed = JSON.parse(raw);
-      return {
-        ...DEFAULT_CFG,
-        ...parsed,
-        fxList: Array.isArray(parsed.fxList) && parsed.fxList.length
-          ? parsed.fxList
-          : DEFAULT_FX_ITEMS.map(x => ({ ...x }))
-      };
+      try {
+        const raw = localStorage.getItem("mde_gold_cfg");
+        if (!raw) return { ...DEFAULT_CFG, fxList: DEFAULT_FX_ITEMS.map(x => ({ ...x })) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_CFG,
+          ...parsed,
+          tgBotToken: String(parsed.tgBotToken || "").trim(),
+          tgChatId: String(parsed.tgChatId || DEFAULT_TG_CHAT_ID).trim(),
+          fxList: Array.isArray(parsed.fxList) && parsed.fxList.length
+            ? parsed.fxList
+            : DEFAULT_FX_ITEMS.map(x => ({ ...x }))
+        };
+      } catch (e) {
+        return { ...DEFAULT_CFG, fxList: DEFAULT_FX_ITEMS.map(x => ({ ...x })) };
+      }
     }
 
     function getUsers() {
-      const raw = localStorage.getItem("mde_demo_users");
-      if (raw) return JSON.parse(raw);
+      try {
+        const raw = localStorage.getItem("mde_demo_users");
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
       const now = Date.now();
       const seed = [
         {
@@ -1211,8 +1241,12 @@
     }
 
     function getSession() {
-      const raw = localStorage.getItem("mde_demo_session");
-      return raw ? JSON.parse(raw) : null;
+      try {
+        const raw = localStorage.getItem("mde_demo_session");
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
     }
 
     function setSession(sess) {
@@ -1221,39 +1255,99 @@
     }
 
     function getOrders() {
-      const raw = localStorage.getItem("mde_gold_orders");
-      return raw ? JSON.parse(raw) : [];
+      try {
+        const raw = localStorage.getItem("mde_gold_orders");
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
 
     function setOrders(list) {
       localStorage.setItem("mde_gold_orders", JSON.stringify(list));
     }
 
+    function getActiveTelegramCredentials() {
+      const cfg = getConfig();
+      const tokenInput = document.getElementById("setTgBotToken");
+      const chatInput = document.getElementById("setTgChatId");
+      const token = ((tokenInput && tokenInput.value) || cfg.tgBotToken || "").trim();
+      const chatId = ((chatInput && chatInput.value) || cfg.tgChatId || DEFAULT_TG_CHAT_ID).trim();
+      return { token, chatId };
+    }
+
+    function preparePhotoBlob(file, maxDim = 1600, quality = 0.85) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        if (file.size <= 4 * 1024 * 1024) {
+          return resolve(file);
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return resolve(file);
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => resolve(blob || file),
+            "image/jpeg",
+            quality
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    }
+
     async function sendTelegramText(token, chatId, text) {
-      if (!token || !chatId) return { ok: false, reason: "Bot Token နှင့် Chat ID မထည့်ရသေးပါ။" };
+      const cleanToken = String(token || "").trim();
+      const cleanChatId = String(chatId || "").trim();
+      if (!cleanToken || !cleanChatId) {
+        return { ok: false, reason: "Bot Token နှင့် Chat ID မထည့်ရသေးပါ။" };
+      }
       try {
-        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+        const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(cleanToken)}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            chat_id: chatId,
+            chat_id: cleanChatId,
             text
           })
         });
         const data = await res.json();
-        return { ok: Boolean(data.ok), reason: data.description || "" };
+        return { ok: Boolean(res.ok && data && data.ok), reason: (data && data.description) || "" };
       } catch (err) {
-        return { ok: false, reason: "Network / CORS ချိတ်ဆက်မှု မရရှိပါ။" };
+        return { ok: false, reason: "Network / ချိတ်ဆက်မှု မရရှိပါ။" };
       }
     }
 
     async function sendTelegramOrderAlert(order, file) {
-      const cfg = getConfig();
-      const token = (cfg.tgBotToken || "").trim();
-      const chatId = (cfg.tgChatId || "").trim();
-      if (!token || !chatId) return;
+      const { token, chatId } = getActiveTelegramCredentials();
+      const cleanToken = String(token || "").trim();
+      const cleanChatId = String(chatId || "").trim();
+      if (!cleanToken || !cleanChatId) {
+        return { ok: false, photoSent: false, reason: "Telegram Token / Chat ID မရှိပါ။" };
+      }
 
-      const caption = [
+      const messageText = [
         "🔔 USDT ရောင်းချမှု Order အသစ် ကျလာပါပြီ!",
         `• Order ID: ${order.orderId}`,
         `• User: ${order.userName} (${order.userEmail})`,
@@ -1263,35 +1357,41 @@
         `• ဘဏ်: ${order.bank}`,
         `• အမည်: ${order.holder}`,
         `• Account: ${order.accNo}`,
-        `• Tx Hash: ${order.txHash}`
+        `• Tx Hash: ${order.txHash || "-"}`,
+        `• ပြေစာဖိုင်: ${order.receiptName || "-"}`
       ].join("\n");
+
+      const textResult = await sendTelegramText(cleanToken, cleanChatId, messageText);
+      if (!textResult.ok) {
+        return { ok: false, photoSent: false, reason: textResult.reason || "Telegram ပို့မရပါ။" };
+      }
 
       if (file) {
         try {
+          const uploadBlob = await preparePhotoBlob(file);
           const fd = new FormData();
-          fd.append("chat_id", chatId);
-          fd.append("photo", file);
-          fd.append("caption", caption);
-          const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendPhoto`, {
+          fd.append("chat_id", cleanChatId);
+          fd.append("photo", uploadBlob, file.name || "receipt.jpg");
+          fd.append("caption", `📎 ပြေစာပုံ · ${order.orderId} · ${Number(order.payoutAmount).toLocaleString()} ${order.currency} · ${order.bank} (${order.accNo})`);
+          const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(cleanToken)}/sendPhoto`, {
             method: "POST",
             body: fd
           });
           const data = await res.json();
-          if (data.ok) return;
+          if (res.ok && data && data.ok) {
+            return { ok: true, photoSent: true };
+          }
+          return { ok: true, photoSent: false, reason: (data && data.description) || "ပုံ ပို့မရခဲ့ပါ။" };
         } catch (err) {
-          // Fallback to text message below
+          return { ok: true, photoSent: false, reason: "ပုံ ပို့ရာတွင် Network Error ဖြစ်ခဲ့ပါသည်။" };
         }
       }
 
-      await sendTelegramText(token, chatId, caption);
+      return { ok: true, photoSent: false };
     }
 
     async function testTelegramAlert() {
-      const tokenInput = document.getElementById("setTgBotToken").value.trim();
-      const chatInput = document.getElementById("setTgChatId").value.trim();
-      const cfg = getConfig();
-      const token = tokenInput || (cfg.tgBotToken || "").trim();
-      const chatId = chatInput || (cfg.tgChatId || "").trim();
+      const { token, chatId } = getActiveTelegramCredentials();
 
       const result = await sendTelegramText(
         token,
@@ -1489,7 +1589,7 @@
       document.getElementById(tabId).classList.add("active");
       if (btn) btn.classList.add("active");
 
-      if (tabId === "sellTab") renderMyOrders();
+      if (tabId === "sellTab" || tabId === "myOrdersTab") renderMyOrders();
       if (tabId === "fxTab") renderInternationalCurrencies();
       if (tabId === "adminRateTab") renderDedicatedRates();
       if (tabId === "liveTab") loadTop20Prices();
@@ -1512,7 +1612,7 @@
           <div>${esc(cfg.facebook || "-")}</div>
         </div>
         <div class="contact-item">
-          <div class="contact-label">EMAIL & SUPPORT HOURS</div>
+          <div class="contact-label">EMAIL &amp; SUPPORT HOURS</div>
           <div>${esc(cfg.email || "-")}</div>
         </div>
       `;
@@ -1657,7 +1757,8 @@
       const holder = document.getElementById("accHolder").value.trim();
       const accNo = document.getElementById("accNumber").value.trim();
       const txHash = document.getElementById("txHashInput").value.trim();
-      const file = document.getElementById("receiptInput").files[0];
+      const fileInput = document.getElementById("receiptInput");
+      const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
       recalcPayout();
       if (!isAmountValid(amount)) return;
@@ -1669,6 +1770,10 @@
         alert("ငွေလက်ခံမည့် ဘဏ်အကောင့် အမည်နှင့် နံပါတ်ကို ပြည့်စုံစွာ ထည့်သွင်းပါ။");
         return;
       }
+
+      const submitBtn = document.getElementById("submitSellBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Order တင်သွင်းနေပါသည်...";
 
       const cfg = getConfig();
       const rate = currency === "MMK" ? cfg.rateMmk : cfg.rateThb;
@@ -1695,11 +1800,22 @@
         createdAt: new Date().toLocaleString()
       };
 
+      const tgRes = await sendTelegramOrderAlert(order, file);
+
+      let tgStatusText = "Admin Telegram Settings စစ်ဆေးပါ";
+      if (tgRes && tgRes.ok) {
+        tgStatusText = tgRes.photoSent
+          ? "ပို့ပြီးပါပြီ (စာသား + ပြေစာပုံ) ✅"
+          : `စာသားပို့ပြီးပါပြီ ✅ (${tgRes.reason || "ပုံ မပို့နိုင်ခဲ့ပါ"})`;
+      } else if (tgRes && tgRes.reason) {
+        tgStatusText = `Telegram မရပါ: ${tgRes.reason}`;
+      }
+
+      order.tgStatusText = tgStatusText;
+
       const orders = getOrders();
       orders.unshift(order);
       setOrders(orders);
-
-      await sendTelegramOrderAlert(order, file);
 
       document.getElementById("orderReceiptBanner").innerHTML = `
         <div class="order-box">
@@ -1711,31 +1827,47 @@
           <div>လက်ခံရမည့် ဘဏ်: <strong>${esc(bank)}</strong> (${esc(currency)})</div>
           <div>ခန့်မှန်းရငွေ: <strong>${order.payoutAmount.toLocaleString()} ${esc(currency)}</strong></div>
           <div>ပြေစာဖိုင်: <strong>${esc(file.name)}</strong></div>
+          <div class="muted-note" style="margin-top:6px;">
+            Telegram Alert: ${esc(tgStatusText)}
+          </div>
         </div>
       `;
 
       document.getElementById("accHolder").value = "";
       document.getElementById("accNumber").value = "";
       document.getElementById("txHashInput").value = "";
-      document.getElementById("receiptInput").value = "";
+      fileInput.value = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "USDT ရောင်းချရန် Order တင်မည်";
 
       renderMyOrders();
     }
 
     function renderMyOrders() {
       const sess = getSession();
-      const box = document.getElementById("myOrdersContainer");
-      if (!box) return;
+      const boxes = [
+        document.getElementById("myOrdersContainer"),
+        document.getElementById("myOrdersTabContainer")
+      ].filter(Boolean);
+
+      if (!boxes.length) return;
+
       if (!sess) {
-        box.innerHTML = `<p class="muted-note">Login ဝင်ပြီးမှ Order မှတ်တမ်း ကြည့်နိုင်ပါသည်။</p>`;
+        boxes.forEach(box => {
+          box.innerHTML = `<p class="muted-note">Login ဝင်ပြီးမှ Order မှတ်တမ်း ကြည့်နိုင်ပါသည်။</p>`;
+        });
         return;
       }
+
       const mine = getOrders().filter(o => o.userEmail === sess.email);
       if (!mine.length) {
-        box.innerHTML = `<p class="muted-note">သင်တင်ထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>`;
+        boxes.forEach(box => {
+          box.innerHTML = `<p class="muted-note">သင်တင်ထားသော Order မှတ်တမ်း မရှိသေးပါ။</p>`;
+        });
         return;
       }
-      box.innerHTML = mine.map(o => {
+
+      const html = mine.map(o => {
         const isPaid = o.status.includes("ငွေလွှဲပြီး") || o.status.includes("ပြီးစီး");
         return `
           <div class="order-box">
@@ -1743,12 +1875,18 @@
               <strong>${esc(o.orderId)} · ${Number(o.amountUsdt).toLocaleString()} USDT (${esc(o.network)})</strong>
               <span class="badge ${isPaid ? "paid" : ""}">${esc(o.status)}</span>
             </div>
-            <div>ရရှိမည့်ပမာဏ: <strong>${Number(o.payoutAmount).toLocaleString()} ${esc(o.currency)}</strong></div>
+            <div>ရရှိမည့်ပမာဏ: <strong>${Number(o.payoutAmount).toLocaleString()} ${esc(o.currency)}</strong> (Rate: ${Number(o.rate).toLocaleString()})</div>
             <div>ဘဏ်အကောင့်: <strong>${esc(o.bank)}</strong> · ${esc(o.holder)} (${esc(o.accNo)})</div>
+            <div>Tx Hash: <code>${esc(o.txHash || "-")}</code> · ပြေစာ: ${esc(o.receiptName || "-")}</div>
+            ${o.tgStatusText ? `<div class="muted-note">Telegram Alert: ${esc(o.tgStatusText)}</div>` : ""}
             <div class="muted-note">တင်ခဲ့သည့်အချိန်: ${esc(o.createdAt)}</div>
           </div>
         `;
       }).join("");
+
+      boxes.forEach(box => {
+        box.innerHTML = html;
+      });
     }
 
     function renderDedicatedRates() {
@@ -1864,7 +2002,7 @@
       document.getElementById("setFacebook").value = cfg.facebook || "";
       document.getElementById("setEmail").value = cfg.email || "";
       document.getElementById("setTgBotToken").value = cfg.tgBotToken || "";
-      document.getElementById("setTgChatId").value = cfg.tgChatId || "";
+      document.getElementById("setTgChatId").value = cfg.tgChatId || DEFAULT_TG_CHAT_ID;
 
       renderFxAdminEditor(cfg.fxList);
       renderUsersForAdmin();
@@ -1902,7 +2040,7 @@
         facebook: document.getElementById("setFacebook").value.trim(),
         email: document.getElementById("setEmail").value.trim(),
         tgBotToken: document.getElementById("setTgBotToken").value.trim(),
-        tgChatId: document.getElementById("setTgChatId").value.trim()
+        tgChatId: document.getElementById("setTgChatId").value.trim() || DEFAULT_TG_CHAT_ID
       };
 
       localStorage.setItem("mde_gold_cfg", JSON.stringify(cfg));
@@ -2001,6 +2139,7 @@
             <div>ပေးချေရမည့် ပမာဏ: <strong>${Number(o.payoutAmount).toLocaleString()} ${esc(o.currency)}</strong> (Rate: ${Number(o.rate).toLocaleString()})</div>
             <div>ဘဏ်: <strong>${esc(o.bank)}</strong> | အမည်: <strong>${esc(o.holder)}</strong> | Acc: <strong>${esc(o.accNo)}</strong></div>
             <div>Tx Hash: <code>${esc(o.txHash)}</code> | ပြေစာ: ${esc(o.receiptName)}</div>
+            ${o.tgStatusText ? `<div class="muted-note">Telegram Alert: ${esc(o.tgStatusText)}</div>` : ""}
             ${imgTag}
             <div style="margin-top: 10px;">
               <label style="display:inline-block; margin-right:8px;">Status ပြောင်းရန်:</label>
